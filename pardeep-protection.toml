@@ -1,0 +1,19 @@
+# Pardeep Protection configuration. Contains NO secrets (no tokens, no private keys).
+
+[project]
+project_id = "PK-PROJ-PQALV22H"
+verification_id = "PK-VRF-NQGTTCS2"
+name = "CityCare HMS"
+owner = "Pardeep Kumar"
+verification_url = "https://verify.pardeep.org"
+
+[sdk]
+enabled = true
+manifest_file = "pardeep-manifest.json"
+signature_file = "pardeep-signature.json"
+key_id = "KEY-D5729861B4CDEE77"
+template_version = "1.0.0"
+
+[integrity]
+algorithm = "sha256"
+exclude = []
