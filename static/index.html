@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>CityCare HMS</title>
+<meta name="claude:search" content="CityCare HMS is a role-based hospital management demo. Admin, doctor, receptionist, nurse, pharmacist and lab technician accounts each get their own menu with working patients, appointments, billing, beds, stock, lab and prescriptions. Soft light green design with a separate forgot password flow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,system-ui,-apple-system,sans-serif}
+body{background:#f4fbf6;min-height:100vh;color:#1b4332}
+.hidden{display:none!important}.ic{width:1em;height:1em;vertical-align:-.14em;flex-shrink:0}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#e9f7ee,#f4fbf6)}
+.ac{background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(45,106,79,.12);width:100%;max-width:440px;padding:36px;border:1px solid #e2f0e7}
+.al{display:flex;align-items:center;gap:12px;margin-bottom:24px}.al .i{background:#e9f7ee;color:#2d6a4f;border-radius:14px;padding:12px;font-size:1.7rem;display:flex}
+.al h1{font-size:1.5rem;font-weight:600}.al span{font-size:.8rem;color:#7f9a8a}
+.ft{font-size:1.15rem;margin-bottom:6px}.fsub{font-size:.84rem;color:#7f9a8a;margin-bottom:18px;line-height:1.5}
+.fg{margin-bottom:14px}.fg label{display:block;font-size:.78rem;color:#5a7d68;font-weight:600;margin-bottom:5px}
+.fg input,.fg select{width:100%;border:1px solid #d9ebe0;border-radius:12px;padding:11px 13px;font-size:.92rem;color:#1b4332;outline:none;background:#fafdfb}
+.fg input:focus,.fg select:focus{border-color:#74b88e;background:#fff}
+.ab{width:100%;background:#2d6a4f;color:#fff;border:none;border-radius:14px;padding:13px;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:4px}.ab:hover{background:#1b4332}
+.lk{display:flex;justify-content:space-between;margin-top:14px;font-size:.82rem}.lk a{color:#40916c;font-weight:500;cursor:pointer}.lk a:hover{text-decoration:underline}
+.rh{margin-top:18px;background:#f6fcf8;border:1px dashed #b7dfc4;border-radius:14px;padding:12px 14px;font-size:.78rem;color:#5a7d68;line-height:1.6}.rh b{color:#2d6a4f}
+.demo{background:#fdf6e3;border:1px solid #f0e2b0;color:#8a6d1f;border-radius:12px;padding:11px 14px;font-size:.82rem;margin-bottom:16px;line-height:1.5}.demo b{font-size:1.1rem;letter-spacing:3px}
+#app{padding:18px}
+.dash{max-width:1400px;margin:0 auto;background:#fff;border-radius:28px;box-shadow:0 8px 24px rgba(45,106,79,.08);overflow:hidden;border:1px solid #e2f0e7}
+.hd{border-bottom:1px solid #e2f0e7;padding:16px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.lg{display:flex;align-items:center;gap:12px}.lg .i{background:#e9f7ee;color:#2d6a4f;border-radius:14px;padding:9px;font-size:1.5rem;display:flex}
+.lg h1{font-size:1.4rem;font-weight:600}.lg span{font-size:.78rem;color:#7f9a8a}
+.hr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pill{background:#e9f7ee;color:#2d6a4f;padding:8px 16px;border-radius:100px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.uc{display:flex;align-items:center;gap:9px;background:#f6fcf8;border:1px solid #e2f0e7;border-radius:100px;padding:5px 14px 5px 5px}
+.av{background:#40916c;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.8rem}
+.un{font-size:.85rem;font-weight:600}
+.lo{background:#ffecec;color:#b33a3a;border:none;border-radius:100px;padding:9px 16px;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}.lo:hover{background:#ffd9d9}
+.main{display:grid;grid-template-columns:250px 1fr}
+.sb{background:#fafdfb;border-right:1px solid #e2f0e7;padding:20px 0 20px 14px;max-height:calc(100vh - 150px);overflow-y:auto}
+.nav{display:flex;flex-direction:column;gap:4px}
+.ni{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:12px;color:#3d5c4a;font-weight:500;font-size:.88rem;cursor:pointer;background:transparent;margin-right:12px;border:none;text-align:left;width:calc(100% - 12px)}
+.ni .ic{width:1.1em;height:1.1em;color:#6f9a82}.ni.on{background:#e9f7ee;color:#1b4332;font-weight:600}.ni.on .ic{color:#2d6a4f}.ni:hover:not(.on){background:#f2fbf6}
+.sf{margin-top:26px;padding-left:14px;color:#9ab5a6;font-size:.72rem;display:flex;flex-direction:column;gap:6px}.sf button{background:none;border:none;color:#40916c;font-size:.72rem;text-align:left;cursor:pointer;padding:0}
+.ct{padding:24px 26px;min-height:560px;max-height:calc(100vh - 150px);overflow-y:auto}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.sh h2{font-size:1.3rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.badge{background:#e9f7ee;color:#2d6a4f;border-radius:100px;padding:3px 11px;font-size:.74rem;font-weight:600}
+.btn{border:none;border-radius:30px;padding:9px 16px;font-size:.84rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px}.btn:active{transform:scale(.97)}
+.bp{background:#2d6a4f;color:#fff}.bp:hover{background:#1b4332}.bs{background:#f6fcf8;border:1px solid #e2f0e7;color:#2d6a4f}.bs:hover{background:#e9f7ee}
+.bx{background:#ffecec;color:#b33a3a}.bx:hover{background:#ffd9d9}.sm{padding:6px 11px;font-size:.76rem}
+.card{background:#fafdfb;border-radius:18px;padding:18px;border:1px solid #e2f0e7;margin-bottom:16px}
+.card h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.4px;color:#6f9a82;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stc{background:#fafdfb;border:1px solid #e2f0e7;border-radius:18px;padding:16px}.stc .n{font-size:1.7rem;font-weight:700}.stc .l{font-size:.78rem;color:#7f9a8a;display:flex;align-items:center;gap:6px;margin-top:4px}
+.row{display:flex;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:9px;border:1px solid #e9f3ed;flex-wrap:wrap;gap:11px}.row:hover{background:#fafdfb;border-color:#c9e6d6}
+.rav{background:#e9f7ee;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;flex-shrink:0}
+.rm{flex:2;min-width:140px}.rt{font-weight:600;font-size:.95rem}.rs{font-size:.74rem;color:#7f9a8a;display:flex;gap:10px;margin-top:3px;flex-wrap:wrap}.ra{display:flex;gap:6px}
+.bdg{background:#fdf6e3;color:#8a6d1f;padding:4px 12px;border-radius:100px;font-weight:600;font-size:.73rem;white-space:nowrap;display:inline-block}
+.bdg.u{background:#ffecec;color:#b33a3a}.bdg.d{background:#e9f7ee;color:#1b6b3d}.bdg.i{background:#e2f0e7;color:#2d6a4f}
+.tw{overflow-x:auto}table.data{width:100%;border-collapse:collapse;font-size:.88rem}
+table.data th{text-align:left;padding:8px 8px;color:#7f9a8a;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid #e2f0e7;white-space:nowrap}
+table.data td{padding:11px 8px;border-bottom:1px solid #eef7f1;color:#3d5c4a;font-weight:500;white-space:nowrap}table.data tr:last-child td{border-bottom:none}
+.tb{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sbx{display:flex;align-items:center;background:#f6fcf8;border:1px solid #e2f0e7;border-radius:30px;padding:0 14px;flex:1;min-width:180px;color:#7f9a8a}
+.sbx input{border:none;background:transparent;padding:9px 8px;outline:none;width:100%;font-size:.86rem;color:#1b4332}
+select.fl{background:#f6fcf8;border:1px solid #e2f0e7;border-radius:30px;padding:8px 13px;font-size:.83rem;color:#2d6a4f;outline:none}
+.ov{position:fixed;inset:0;background:rgba(27,67,50,.35);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}.ov.open{display:flex}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:480px;padding:24px;box-shadow:0 20px 40px rgba(27,67,50,.15);max-height:90vh;overflow-y:auto}
+.modal h3{font-size:1.12rem;margin-bottom:16px;display:flex;align-items:center;gap:8px}.ma{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.toast{position:fixed;bottom:24px;right:24px;background:#1b4332;color:#fff;padding:12px 20px;border-radius:14px;font-size:.86rem;opacity:0;transform:translateY(20px);transition:.25s;z-index:2000;pointer-events:none}.toast.show{opacity:1;transform:none}
+.empty{text-align:center;padding:30px 20px;color:#9ab5a6;font-size:.87rem}
+.br{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:#3d5c4a;font-weight:500;gap:10px;margin-bottom:12px}
+.bb{width:150px;height:8px;background:#e2f0e7;border-radius:8px;overflow:hidden;flex-shrink:0}.bf{height:8px;background:#74b88e;border-radius:8px}.bf.w{background:#e0b04a}
+@media(max-width:900px){.main{grid-template-columns:1fr}.sb{border-right:0;border-bottom:1px solid #e2f0e7;padding:12px;max-height:none}.nav{flex-direction:row;flex-wrap:wrap}.ni{margin-right:0;width:auto}.sf{display:none}.ct{max-height:none}}
+@media(max-width:550px){.hd{flex-direction:column;align-items:flex-start}.row{flex-direction:column;align-items:flex-start}.bb{width:90px}.ac{padding:26px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{background:#fff;border:1px solid #b7dfc4;color:#2d6a4f;border-radius:100px;padding:4px 11px;font-size:.74rem;cursor:pointer}.chip:hover{background:#e9f7ee}.fg textarea{width:100%;border:1px solid #d9ebe0;border-radius:12px;padding:10px 12px;font:inherit;background:#fafdfb;min-height:70px}
+</style></head><body>
+
+<div id="auth" class="screen"><div class="ac">
+ <div class="al"><div class="i" data-i="hospital"></div><div><h1>CityCare HMS</h1><span>Hospital management system</span></div></div>
+ <h2 class="ft">Sign in</h2><p class="fsub">Log in with your staff account. Your menu depends on your role.</p>
+ <div class="fg"><label>Username</label><input id="lu" placeholder="Enter username" autocomplete="off"></div>
+ <div class="fg"><label>Password</label><input id="lp" type="password" placeholder="Enter password"></div>
+  <button class="ab" id="lb">Login</button>
+ <div class="lk"><span></span><a id="gf">Forgot password?</a></div>
+ <div class="rh hidden" id="rh"></div>
+</div></div>
+
+<div id="forgot" class="screen hidden"><div class="ac">
+ <div class="al"><div class="i" data-i="key"></div><div><h1>Reset password</h1><span>CityCare HMS account recovery</span></div></div>
+ <div id="f1">
+  <p class="fsub">Enter your username. A 6 digit verification code is sent to your registered email.</p>
+  <div class="fg"><label>Username</label><input id="fu" placeholder="Your username" autocomplete="off"></div>
+    <button class="ab" id="fsend">Send verification code</button>
+ </div>
+ <div id="f2" class="hidden">
+  <div class="demo hidden" id="dm"></div>
+  <div class="fg"><label>Verification code</label><input id="fc" placeholder="6 digit code" maxlength="6" inputmode="numeric"></div>
+  <div class="fg"><label>New password</label><input id="fn" type="password" placeholder="At least 4 characters"></div>
+  <div class="fg"><label>Confirm new password</label><input id="fk" type="password" placeholder="Repeat new password"></div>
+  <button class="ab" id="freset">Reset password</button>
+ </div>
+ <div class="lk"><a id="gl">Back to login</a><span></span></div>
+</div></div>
+
+<div id="app" class="hidden"><div class="dash">
+ <header class="hd">
+  <div class="lg"><div class="i" data-i="hospital"></div><div><h1>CityCare HMS</h1><span id="hs"></span></div></div>
+  <div class="hr"><div class="pill"><span data-i="shield"></span><span id="rl"></span></div>
+   <div class="uc"><div class="av" id="ua"></div><div class="un" id="un"></div></div>
+   <button class="lo" id="lout"><span data-i="logout"></span> Logout</button></div>
+ </header>
+ <div class="main"><aside class="sb"><nav class="nav" id="nav"></nav>
+  <div class="sf"><span>System online</span></div></aside>
+  <main class="ct" id="ct"></main></div>
+</div></div>
+<div class="ov" id="ov"><div class="modal" id="mb"></div></div><div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script></body></html>
